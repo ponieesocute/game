@@ -1,0 +1,741 @@
+/* ============================================================
+   STYLE.CSS  (v2)
+   Toàn bộ giao diện theo phong cách Pixel Art.
+   Bảng màu: ấm áp - tươi sáng - đáng yêu - thân thiện.
+   ============================================================ */
+
+:root {
+  --color-cream: #FFF3DE;
+  --color-peach: #FFD9A0;
+  --color-orange: #FF9F5A;
+  --color-coral: #FF6F59;
+  --color-brown: #6B4226;
+  --color-brown-dark: #402713;
+  --color-green: #8FCB6E;
+  --color-green-dark: #5A9950;
+  --color-sky-top: #BEE9FF;
+  --color-sky-bottom: #FFE9C7;
+  --color-yellow: #FFD84D;
+  --color-white: #FFFDF7;
+
+  --font-pixel-title: 'Press Start 2P', monospace;
+  --font-pixel-body: 'VT323', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-brown-dark);
+  font-family: var(--font-pixel-body);
+  image-rendering: pixelated;
+}
+
+/* Mọi ảnh pixel art trong game giữ nét sắc khi phóng to */
+img, .pixelated-bg {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* ============================================================
+   KHUNG GAME TRUNG TÂM
+   ============================================================ */
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-brown-dark);
+}
+
+#game-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  background: var(--color-sky-top);
+  display: block;
+}
+
+/* ============================================================
+   HỘP THOẠI KIỂU PIXEL
+   ============================================================ */
+.pixel-box {
+  background: var(--color-cream);
+  border: 6px solid var(--color-brown);
+  box-shadow:
+    0 0 0 3px var(--color-peach) inset,
+    8px 8px 0 0 var(--color-brown-dark);
+  border-radius: 4px;
+  padding: 28px 32px;
+  text-align: center;
+  max-width: 90vw;
+}
+
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  background: rgba(64, 39, 19, 0.35);
+  animation: fadeIn 0.35s ease;
+}
+
+.overlay-screen.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   CHỮ / TIÊU ĐỀ
+   ============================================================ */
+.game-title {
+  font-family: var(--font-pixel-body);
+  font-size: 45px;
+  color: var(--color-coral);
+  text-shadow: 3px 3px 0 var(--color-brown);
+  margin: 0 0 18px 0;
+  line-height: 1.6;
+}
+
+.section-title {
+  font-family: var(--font-pixel-body);
+  font-size: 25px;
+  color: var(--color-brown);
+  margin: 0 0 16px 0;
+}
+
+.dialog-text {
+  font-family: var(--font-pixel-body);
+  font-size: 35px;
+  color: var(--color-brown);
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+.credit-title {
+  font-family: var(--font-pixel-body);
+  font-size: 25px;
+  color: var(--color-orange);
+  margin-bottom: 12px;
+}
+
+.credit-line {
+  font-family: var(--font-pixel-body);
+  font-size: 22px;
+  color: var(--color-brown);
+  margin: 2px 0;
+}
+
+.credit-block {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 3px dashed var(--color-orange);
+}
+
+/* ============================================================
+   MÀN LOADING
+   ============================================================ */
+.loading-box {
+  min-width: 320px;
+}
+
+.loading-bar-outer {
+  width: 280px;
+  max-width: 70vw;
+  height: 22px;
+  margin: 18px auto 10px;
+  background: var(--color-white);
+  border: 4px solid var(--color-brown);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 0 var(--color-brown-dark);
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-orange),
+    var(--color-orange) 10px,
+    var(--color-coral) 10px,
+    var(--color-coral) 20px
+  );
+  transition: width 0.25s ease;
+}
+
+.loading-label {
+  font-size: 20px;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   Ô NHẬP TÊN
+   ============================================================ */
+.pixel-input {
+  display: block;
+  width: 260px;
+  max-width: 70vw;
+  margin: 18px auto;
+  padding: 10px 12px;
+  font-family: var(--font-pixel-body);
+  font-size: 22px;
+  text-align: center;
+  border: 4px solid var(--color-brown);
+  border-radius: 2px;
+  background: var(--color-white);
+  color: var(--color-brown);
+  outline: none;
+}
+
+.pixel-input:focus {
+  border-color: var(--color-coral);
+}
+
+/* ============================================================
+   NÚT BẤM PIXEL
+   ============================================================ */
+.pixel-button {
+  font-family: var(--font-pixel-body);
+  font-size: 35px;
+  color: var(--color-white);
+  background: var(--color-orange);
+  border: 4px solid var(--color-brown);
+  border-radius: 2px;
+  padding: 12px 18px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 0 var(--color-brown-dark);
+  transition: transform 0.06s ease;
+  margin: 6px;
+}
+
+.pixel-button:hover {
+  background: var(--color-coral);
+}
+
+.pixel-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--color-brown-dark);
+}
+
+.pixel-button-big {
+  font-size: 25px;
+  padding: 16px 26px;
+}
+
+.choice-yes { background: var(--color-yellow); color: var(--color-brown); }
+.choice-no { background: var(--color-peach); color: var(--color-brown); }
+
+/* ============================================================
+   HỘP THOẠI RPG (textbox)
+   ============================================================ */
+#rpg-textbox {
+  align-items: flex-end;
+  padding-bottom: 6%;
+  background: transparent;
+  pointer-events: none;
+}
+
+.textbox-inner {
+  width: 70%;
+  max-width: 640px;
+  min-height: 70px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.textbox-next-hint {
+  font-family: var(--font-pixel-body);
+  font-size: 25px;
+  color: var(--color-orange);
+  text-align: right;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ============================================================
+   HUD (đếm vật phẩm + ba lô)
+   ============================================================ */
+#game-hud {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#game-hud.hidden { display: none; }
+
+.pixel-counter {
+  font-family: var(--font-pixel-body);
+  font-size: 25px;
+  background: var(--color-cream);
+  border: 3px solid var(--color-brown);
+  border-radius: 2px;
+  color: var(--color-brown);
+  padding: 8px 10px;
+  box-shadow: 3px 3px 0 0 var(--color-brown-dark);
+}
+
+.pixel-icon-button {
+  font-size: 26px;
+  background: var(--color-cream);
+  border: 3px solid var(--color-brown);
+  border-radius: 2px;
+  padding: 4px 8px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 0 var(--color-brown-dark);
+  line-height: 1;
+}
+
+.pixel-icon-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--color-brown-dark);
+}
+
+/* ============================================================
+   INVENTORY / BA LÔ (ảnh pixel thật trong mỗi ô)
+   ============================================================ */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.inventory-slot {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-brown);
+  border-radius: 2px;
+  background: var(--color-brown);
+  filter: grayscale(100%) brightness(0.55);
+  opacity: 0.5;
+  transition: all 0.2s ease;
+}
+
+.inventory-slot img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.inventory-slot.filled {
+  background: var(--color-peach);
+  filter: none;
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--color-yellow) inset;
+}
+
+/* ============================================================
+   POPUP NHẶT VẬT PHẨM (ảnh + tên, nổi trên đầu nhân vật)
+   ============================================================ */
+#pickup-popup {
+  position: absolute;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel-body);
+  font-size: 25px;
+  color: var(--color-brown);
+  background: var(--color-yellow);
+  border: 3px solid var(--color-brown);
+  border-radius: 2px;
+  padding: 5px 10px;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: floatUp 1s ease forwards;
+}
+
+#pickup-popup img {
+  width: 20px;
+  height: 20px;
+}
+
+#pickup-popup.hidden { display: none; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-30px); opacity: 0; }
+}
+
+/* ============================================================
+   RƯƠNG QUÀ
+   ============================================================ */
+#screen-open-chest {
+  align-items: flex-end;
+  padding-bottom: 14%;
+  background: transparent;
+}
+
+.chest-prompt {
+  pointer-events: auto;
+}
+
+/* ============================================================
+   MÀN HÌNH TỐI DẦN (chúc mừng)
+   ============================================================ */
+.fade-black {
+  background: rgba(20, 12, 6, 0.88);
+  animation: fadeToBlack 1.2s ease;
+}
+
+@keyframes fadeToBlack {
+  from { background: rgba(20, 12, 6, 0); }
+  to { background: rgba(20, 12, 6, 0.88); }
+}
+
+.congrats-box {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.congrats-box .dialog-text {
+  color: var(--color-white);
+  text-shadow: 3px 3px 0 var(--color-brown-dark);
+  font-size: 28px;
+}
+
+/* ============================================================
+   THIỆP MỜI - nền là ảnh PNG thật (card_page1.png / card_page2.png),
+   chữ được overlay bằng HTML để dễ tuỳ chỉnh qua config.js.
+   ============================================================ */
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-page {
+  width: 480px;
+  max-width: 88vw;
+  aspect-ratio: 4 / 3;
+  background-size: cover;
+  background-position: center;
+  border: 6px solid var(--color-brown);
+  box-shadow: 8px 8px 0 0 var(--color-brown-dark);
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 22px;
+}
+
+.card-line {
+  margin: 4px 0;
+  color: var(--color-brown);
+  text-shadow: 1px 1px 0 rgba(255, 253, 247, 0.6);
+}
+
+.card-small {
+  font-family: var(--font-pixel-body);
+  font-size: 22px;
+}
+
+.card-name {
+  font-family: var(--font-pixel-body);
+  font-size: 18px;
+  color: var(--color-coral);
+  margin: 10px 0;
+}
+
+.card-detail {
+  font-family: var(--font-pixel-body);
+  font-size: 22px;
+}
+
+.card-nav {
+  margin-top: 14px;
+}
+
+/* ============================================================
+   ĐIỀU KHIỂN CHẠM (MOBILE)
+   ============================================================ */
+#touch-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+#touch-controls.hidden { display: none; }
+
+.touch-btn {
+  pointer-events: auto;
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+  background: rgba(255, 243, 222, 0.85);
+  border: 3px solid var(--color-brown);
+  border-radius: 50%;
+  color: var(--color-brown);
+  box-shadow: 3px 3px 0 0 var(--color-brown-dark);
+}
+
+.touch-btn-jump {
+  margin-left: 14px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .game-title { font-size: 16px; }
+  .dialog-text { font-size: 20px; }
+  .pixel-box { padding: 20px; }
+  .card-name { font-size: 15px; }
+  .card-small, .card-detail { font-size: 18px; }
+}
+/* ===== TỐI ƯU CHO MÀN HÌNH ĐIỆN THOẠI (Dưới 768px) ===== */
+@media screen and (max-width: 768px) {
+
+  /* 1. Thu nhỏ khung chứa game/dialog để không bị tràn màn hình */
+  #game-container {
+    width: 100vw !important;
+    height: auto !important;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  /* 2. Giảm font-size của đoạn lời chào */
+  .dialog-text {
+    font-size: 9px !important;    /* Chữ Pixel dạng Title ở mobile để 8px - 10px là vừa đẹp */
+    line-height: 1.6 !important;
+    margin: 8px 0 !important;
+    padding: 0 10px;               /* Tạo khoảng trống 2 bên cho chữ không chạm viền */
+  }
+
+  /* 3. Tối ưu Nút bấm Pixel */
+  .pixel-button {
+    font-size: 9px !important;
+    padding: 10px 14px !important; /* Thu nhỏ padding nút */
+    width: 80% !important;         /* Cho nút tự co giãn theo chiều rộng khung */
+    max-width: 250px;
+    margin: 8px auto !important;
+  }
+
+  /* 4. Thu nhỏ ô Input nhập tên (nếu có) */
+  input {
+    font-size: 10px !important;
+    width: 80% !important;
+    padding: 8px !important;
+  }
+}
+/* Mặc định ẩn màn hình thông báo */
+#rotate-warning {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #2b1d19; /* Màu nền tối phù hợp với tông pixel */
+  z-index: 99999;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+.rotate-content {
+  padding: 20px;
+}
+
+.phone-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+  animation: rotate-animation 2s infinite ease-in-out;
+}
+
+.rotate-text {
+  font-family: var(--font-pixel-title), cursive;
+  font-size: 12px;
+  color: #f1bf7a;
+  line-height: 1.6;
+}
+
+/* Hiệu ứng xoay icon cho sinh động */
+@keyframes rotate-animation {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 🚨 QUAN TRỌNG: Chỉ hiện màn hình cảnh báo trên ĐIỆN THOẠI và ĐANG ĐỂ MÀN HÌNH DỌC */
+@media screen and (max-width: 900px) and (orientation: portrait) {
+  #rotate-warning {
+    display: flex !important;
+  }
+}
+@media screen and (orientation: landscape) {
+  #game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #game-canvas {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Giữ nguyên tỷ lệ 16:9 không bị bóp méo */
+  }
+}
+/* ============================================================
+   ĐIỀU KHIỂN TOUCH MOBILE (STYLE MINECRAFT PE)
+   ============================================================ */
+#touch-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Không cản trở click vào màn hình overlay khác */
+  z-index: 90;
+}
+
+#touch-controls.hidden {
+  display: none !important;
+}
+
+/* --- D-PAD BÊN TRÁI --- */
+.dpad-container {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 135px;
+  height: 135px;
+  pointer-events: auto;
+}
+
+.dpad-btn {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  background: rgba(60, 60, 60, 0.55);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-size: 18px;
+  font-family: var(--font-pixel-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.dpad-btn:active {
+  background: rgba(100, 100, 100, 0.8);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.dpad-up    { top: 0; left: 45px; border-radius: 6px 6px 0 0; }
+.dpad-left  { top: 45px; left: 0; border-radius: 6px 0 0 6px; }
+.dpad-right { top: 45px; right: 0; border-radius: 0 6px 6px 0; }
+.dpad-down  { bottom: 0; left: 45px; border-radius: 0 0 6px 6px; }
+
+.dpad-center {
+  position: absolute;
+  top: 45px;
+  left: 45px;
+  width: 45px;
+  height: 45px;
+  background: rgba(40, 40, 40, 0.55);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- NÚT NHẢY BÊN PHẢI --- */
+.jump-container {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  pointer-events: auto;
+}
+
+.minecraft-jump-btn {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: rgba(60, 60, 60, 0.55);
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-size: 26px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.minecraft-jump-btn:active {
+  background: rgba(100, 100, 100, 0.8);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: scale(0.95);
+}
+#touch-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99; /* Đảm bảo nằm đè lên Canvas */
+}
+
+#touch-controls.hidden {
+  display: none !important;
+}
+
+.dpad-container, .jump-container {
+  pointer-events: auto; /* Cho phép bấm vào các nút */
+}

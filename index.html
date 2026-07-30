@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>✨ Journey to Graduation ✨</title>
+
+  <!-- Font pixel dùng cho toàn bộ website -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Màn hình thông báo xoay ngang -->
+  <div id="rotate-warning">
+    <div class="rotate-content">
+      <div class="phone-icon">📱🔄</div>
+      <p class="rotate-text">Vui lòng xoay ngang màn hình để chơi game tốt nhất nhé!</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       KHUNG GAME CHÍNH
+  ============================================================ -->
+  <div id="game-container">
+    
+
+    <canvas id="game-canvas" width="960" height="540"></canvas>
+
+    <!-- ========== MÀN LOADING (hiện đầu tiên, trước cả nhập tên) ========== -->
+    <div id="screen-loading" class="overlay-screen">
+      <div class="pixel-box loading-box">
+        <h1 class="game-title">✨ Ponie's Journey to Graduation ✨</h1>
+        <div class="loading-bar-outer">
+          <div id="loading-bar-fill" class="loading-bar-fill"></div>
+        </div>
+        <p id="loading-label" class="dialog-text loading-label">Đang tải hành trang... 0%</p>
+      </div>
+    </div>
+
+    <!-- ========== MÀN HÌNH NHẬP TÊN ========== -->
+    <div id="screen-name-entry" class="overlay-screen hidden">
+      <div class="pixel-box name-box">
+        <h1 class="game-title">✨ Ponie's Journey to Graduation ✨</h1>
+        <p class="dialog-text">Xin chào!</p>
+        <p class="dialog-text">Cho Ponie biết tên của bạn nhé <span class="emoji">🌼</span></p>
+        <input type="text" id="player-name-input" class="pixel-input" placeholder="Nhập tên của bạn..." maxlength="20" />
+        <button id="btn-start-journey" class="pixel-button pixel-button-big">Bắt đầu hành trình</button>
+      </div>
+    </div>
+
+    <!-- ========== HỘP THOẠI KIỂU RPG ========== -->
+    <div id="rpg-textbox" class="overlay-screen hidden">
+      <div class="pixel-box textbox-inner">
+        <p id="rpg-textbox-content" class="dialog-text typing"></p>
+        <div id="rpg-textbox-next" class="textbox-next-hint">▼ Bấm để tiếp tục</div>
+      </div>
+    </div>
+
+    <!-- ========== HUD TRONG LÚC CHƠI ========== -->
+    <div id="game-hud" class="hidden">
+      <div id="item-counter" class="pixel-counter">0/10</div>
+      <button id="backpack-icon" class="pixel-icon-button" title="Ba lô của bạn">🎒</button>
+    </div>
+
+    <!-- ========== BA LÔ / INVENTORY ========== -->
+    <div id="screen-inventory" class="overlay-screen hidden">
+      <div class="pixel-box inventory-box">
+        <h2 class="section-title">🎒 Ba lô của bạn</h2>
+        <div id="inventory-grid" class="inventory-grid"><!-- 10 ô được tạo bằng JS --></div>
+        <button id="btn-close-inventory" class="pixel-button">Đóng lại</button>
+      </div>
+    </div>
+
+    <!-- ========== POPUP NHẶT VẬT PHẨM ========== -->
+    <div id="pickup-popup" class="hidden"></div>
+
+    <!-- ========== MÀN HÌNH THUA / CHẾT ========== -->
+    <div id="screen-death" class="overlay-screen hidden">
+      <div class="pixel-box death-box">
+        <p class="dialog-text">Oops...</p>
+        <p class="dialog-text">Học lại môn này rồi 😂</p>
+        <button id="btn-retry" class="pixel-button pixel-button-big">Thử lại 💪</button>
+      </div>
+    </div>
+
+    <!-- ========== NÚT MỞ QUÀ ========== -->
+    <div id="screen-open-chest" class="overlay-screen hidden">
+      <div class="chest-prompt">
+        <button id="btn-open-chest" class="pixel-button pixel-button-big">🎁 Mở quà</button>
+      </div>
+    </div>
+
+    <!-- ========== MÀN HÌNH TỐI DẦN + LỜI CHÚC MỪNG ========== -->
+    <div id="screen-congrats" class="overlay-screen hidden fade-black">
+      <div class="pixel-box congrats-box">
+        <p class="dialog-text">Xin chúc mừng!</p>
+        <p class="dialog-text">Xin cảm ơn vì bạn đã giúp Ponie hoàn thành hành trình đại học.</p>
+      </div>
+    </div>
+
+    <!-- ========== THIỆP MỜI (2 trang, nền là ảnh PNG thật) ========== -->
+    <div id="screen-card" class="overlay-screen hidden">
+      <div class="card-wrapper">
+        <div id="invitation-card" class="card-page">
+          <!-- Nội dung (tên + thông tin sự kiện) được đổ vào bằng JS (ui.js) -->
+        </div>
+        <div class="card-nav">
+          <button id="btn-card-prev" class="pixel-button">◀ Trang trước</button>
+          <button id="btn-card-next" class="pixel-button">Trang tiếp ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== HỎI THAM DỰ LỄ TỐT NGHIỆP ========== -->
+    <div id="screen-ask-attend" class="overlay-screen hidden">
+      <div class="pixel-box ask-box">
+        <p id="ask-attend-text" class="dialog-text"></p>
+        <div class="choice-row">
+          <button id="btn-attend-yes" class="pixel-button pixel-button-big choice-yes">💛 Rất sẵn lòng ạ</button>
+          <button id="btn-attend-no" class="pixel-button pixel-button-big choice-no">🤍 Sorry bữa đó bận ùi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== KẾT THÚC / CREDIT ========== -->
+    <div id="screen-ending" class="overlay-screen hidden">
+      <div class="pixel-box ending-box">
+        <p id="ending-response-text" class="dialog-text"></p>
+        <div class="credit-block">
+          <p class="credit-title">Journey to Graduation</p>
+          <p class="credit-line">Created with ❤️</p>
+          <p class="credit-line">by Ponie</p>
+          <p class="credit-line">Class of 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ĐIỀU KHIỂN TRÊN MÀN HÌNH (di động) ========== -->
+    <div id="touch-controls" class="hidden">
+          <!-- D-Pad điều hướng bên trái -->
+      <div class="dpad-container">
+        <button id="btn-up" class="dpad-btn dpad-up">▲</button>
+        <button id="btn-left" class="dpad-btn dpad-left">◀</button>
+        <button id="btn-right" class="dpad-btn dpad-right">▶</button>
+        <button id="btn-down" class="dpad-btn dpad-down">▼</button>
+        <div class="dpad-center"></div>
+      </div>
+
+      <!-- Nút nhảy hình tròn bên phải -->
+      <div class="jump-container">
+        <button id="btn-jump" class="minecraft-jump-btn">⤊</button>
+  </div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       THỨ TỰ NẠP FILE JS RẤT QUAN TRỌNG:
+       config.js  -> cấu hình (Google Sheets URL, thông tin sự kiện)
+       assets.js  -> danh sách + bộ tải trước ảnh pixel art
+       inventory.js / map.js -> dữ liệu/đối tượng dùng chung
+       player.js  -> nhân vật
+       ui.js      -> giao diện / luồng màn hình
+       game.js    -> file tổng, tải asset rồi khởi động vòng lặp
+  ============================================================ -->
+  <script src="config.js"></script>
+  <script src="assets.js"></script>
+  <script src="inventory.js"></script>
+  <script src="map.js"></script>
+  <script src="player.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
